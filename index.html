@@ -130,21 +130,61 @@ footer{text-align:center;padding:50px 20px;background:#00153D;color:rgba(255,255
 .footer-info{margin-bottom:15px}
 .footer-copy{font-size:12px;color:rgba(255,255,255,.3)}
 
-/* 배너 팝업 (단일 시스템) */
-.popup{position:fixed;z-index:1100;background:#fff;border:2px solid var(--b);border-radius:10px;box-shadow:0 10px 25px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column;top:76px;width:340px;max-height:80vh}
-.popup[hidden]{display:none}
-#popup1{left:20px}
-#popup2{left:380px}
-.popup-body{padding:10px;overflow-y:auto;flex:1}
-.popup-body img{width:100%;height:auto;display:block;border-radius:5px}
-.popup-foot{background:#f1f1f1;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ddd;flex-shrink:0}
-.popup-foot label{cursor:pointer;display:flex;align-items:center;gap:5px;color:#333;font-size:12px;user-select:none}
-.popup-foot button{border:none;background:var(--b);color:#fff;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:12px;font-weight:700}
-@media (max-width:768px){
-  .popup{left:5%!important;width:90%;top:70px;max-height:75vh}
-  #popup1{z-index:1100}
-  #popup2{z-index:1101}
+/* SD-001: 본문형 공지 카드 (기존 자동 팝업 대체) */
+#notices{max-width:1200px;padding:30px 20px 16px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.notice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.notice-heading h2{font-size:21px;line-height:1.4;color:var(--b);font-weight:700}
+.notice-heading p{font-size:13px;color:#62666d;text-align:right}
+.notice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+.notice-card{min-width:0;border:1px solid #e0e4eb;border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(0,32,91,.045)}
+.notice-card[open]{border-color:#bac9df}
+.notice-card>summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:100px;padding:17px 18px;cursor:pointer;border-radius:14px;color:var(--b)}
+.notice-card>summary::-webkit-details-marker{display:none}
+.notice-card>summary::marker{content:''}
+.notice-card>summary:hover{background:#f5f8fc}
+.notice-card>summary:focus-visible{outline:3px solid #805d00;outline-offset:3px}
+.notice-card[open]>summary{border-radius:14px 14px 0 0}
+.notice-icon{width:42px;height:42px;border-radius:10px;flex:0 0 42px;display:grid;place-items:center;background:#eef3fb;color:var(--b)}
+.notice-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.notice-copy{display:block;flex:1;min-width:0}
+.notice-label{display:block;color:#84620c;font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:4px}
+.notice-title{display:block;color:var(--b);font-size:18px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.notice-desc{display:block;color:#555d69;font-size:14px;line-height:1.5;margin-top:4px}
+.notice-toggle{display:flex;align-items:center;gap:7px;flex:0 0 auto;font-size:13px;font-weight:700;white-space:nowrap;color:var(--b)}
+.notice-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .15s}
+.notice-close-text{display:none}
+.notice-card[open] .notice-open-text{display:none}
+.notice-card[open] .notice-close-text{display:inline}
+.notice-card[open] .notice-toggle svg{transform:rotate(180deg)}
+.notice-panel{border-top:1px solid #e8ebf0;padding:20px 18px 22px;color:#404855;font-size:15px;line-height:1.7}
+.notice-panel-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px);align-items:start;gap:18px}
+.notice-panel p{margin:0 0 14px}
+.notice-poster{display:block;max-width:320px;width:100%;height:auto;border:1px solid #e8ebf0;border-radius:8px;background:#f8f9fb}
+.notice-poster-link{display:block;width:100%;max-width:320px;color:var(--b);font-size:12px;text-align:center;text-decoration:none}
+.notice-poster-link span{display:block;margin-top:7px;text-decoration:underline;text-underline-offset:3px}
+.notice-action{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:10px 16px;background:var(--b);color:#fff;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none}
+.notice-action:hover{background:#153c76}
+@media(max-width:767px){
+  #notices{padding:24px 16px 10px}
+  .notice-heading{align-items:flex-start;flex-wrap:wrap;gap:3px}
+  .notice-heading h2{font-size:19px}
+  .notice-heading p{text-align:left}
+  .notice-grid{grid-template-columns:1fr;gap:10px}
+  .notice-card>summary{gap:10px;padding:14px 13px;min-height:90px}
+  .notice-icon{width:36px;height:36px;flex-basis:36px}
+  .notice-icon svg{width:20px;height:20px}
+  .notice-title{font-size:16px}
+  .notice-desc{font-size:13px}
+  .notice-toggle{font-size:12px;gap:4px}
+  .notice-panel{padding:16px 14px 18px}
+  .notice-panel-content{grid-template-columns:1fr;gap:14px}
+  .notice-poster-link{max-width:290px;margin:0 auto}
 }
+@media(max-width:350px){
+  .notice-card>summary{gap:8px;padding:12px 10px}
+  .notice-icon{display:none}
+}
+@media(prefers-reduced-motion:reduce){.notice-toggle svg{transition:none}}
 
 /* 태블릿 */
 @media (min-width:768px) and (max-width:1023px){
@@ -312,6 +352,24 @@ footer{text-align:center;padding:50px 20px;background:#00153D;color:rgba(255,255
 }
 
 </style>  
+
+<style>
+#notices[hidden]{display:none}
+.notice-panel p{white-space:pre-line;overflow-wrap:anywhere}
+button.notice-poster-link{border:0;background:none;cursor:pointer;font-family:inherit;padding:0}
+.notice-poster-link:focus-visible{outline:3px solid #805d00;outline-offset:3px}
+.clinic-poster-dialog{max-width:min(92vw,850px);max-height:90vh;overflow:auto;margin:auto;border:0;border-radius:12px;padding:16px;background:#fff}
+.clinic-poster-dialog::backdrop{background:#071a3590}
+.clinic-poster-dialog img{display:block;max-width:100%;max-height:75vh;object-fit:contain;margin:auto}
+.clinic-dialog-close{display:block;margin:0 0 10px auto;padding:8px 15px;border:1px solid #00205b;border-radius:6px;color:#00205b;background:white;font-size:15px;cursor:pointer}
+.clinic-today{background:#fff;border:1px solid #c9d6e5;border-radius:10px;padding:12px;margin-bottom:16px;font-size:14px}
+.clinic-today strong{display:block;color:#00205b;font-size:16px;margin-bottom:5px}
+.clinic-today strong.clinic-open{color:#216648}
+.clinic-hours-sub{font-size:13px;color:#637487;margin-top:-4px}
+.clinic-special-title{color:#00205b;margin-top:14px}
+.clinic-special{color:#7c4a1b;font-size:14px;margin-top:5px}
+.clinic-fallback{padding:10px 12px;background:#fff8e6;color:#805d16;border-radius:7px;margin-bottom:10px;font-size:14px}
+</style>
 </head>
 <body>
 
@@ -330,6 +388,72 @@ footer{text-align:center;padding:50px 20px;background:#00153D;color:rgba(255,255
   <h1>서울 에스디통증재활의학과의원</h1>
   <p>Rehabilitation Medical Treatment</p>
 </header>
+
+<!-- SD-001: 공지 카드. 자동 오버레이 없이 방문자가 원하는 항목만 펼침. -->
+<section id="notices" aria-labelledby="notice-title">
+  <div class="notice-heading">
+    <h2 id="notice-title">병원 공지 및 진료 안내</h2>
+    <p>궁금한 안내를 선택해 주세요.</p>
+  </div>
+  <div class="notice-grid">
+    <details class="notice-card" id="notice-traffic">
+      <summary>
+        <span class="notice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 17v2m16-2v2M3 12l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4Zm0 0h18M7 15h2m6 0h2"/></svg>
+        </span>
+        <span class="notice-copy">
+          <span class="notice-label">진료 안내</span>
+          <span class="notice-title">교통사고 진료 안내</span>
+          <span class="notice-desc">자동차보험 진료 및 내원 절차</span>
+        </span>
+        <span class="notice-toggle" aria-hidden="true">
+          <span class="notice-open-text">자세히 보기</span><span class="notice-close-text">접기</span>
+          <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+        </span>
+      </summary>
+      <div class="notice-panel">
+        <div class="notice-panel-content">
+          <div>
+            <p>교통사고 후 통증이나 불편감으로 방문하시는 경우, 진료 가능 여부와 자동차보험 적용 절차를 내원 전에 접수처로 문의해 주세요.</p>
+            <a class="notice-action" href="#info-location">진료시간·위치 안내</a>
+          </div>
+          <a class="notice-poster-link" href="배너.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="배너.jpg" loading="lazy" decoding="async" alt="교통사고 진료 안내 포스터" class="notice-poster">
+            <span>포스터 크게 보기</span>
+          </a>
+        </div>
+      </div>
+    </details>
+    <details class="notice-card" id="notice-rehab">
+      <summary>
+        <span class="notice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="m7 9 5 2 5-2M12 11v4m0 0-4 5m4-5 4 5M5 9h2m10 0h2"/></svg>
+        </span>
+        <span class="notice-copy">
+          <span class="notice-label">재활 프로그램</span>
+          <span class="notice-title">무릎·어깨 수술 후 재활</span>
+          <span class="notice-desc">수술 후 진료 및 단계별 재활 안내</span>
+        </span>
+        <span class="notice-toggle" aria-hidden="true">
+          <span class="notice-open-text">자세히 보기</span><span class="notice-close-text">접기</span>
+          <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+        </span>
+      </summary>
+      <div class="notice-panel">
+        <div class="notice-panel-content">
+          <div>
+            <p>수술의 종류와 현재 기능, 수술 의료진의 지침을 확인한 뒤 회복 단계에 맞는 재활치료 계획을 상담합니다. 내원 시 수술 관련 자료가 있다면 지참해 주세요.</p>
+            <a class="notice-action" href="#treat">치료 프로그램 보기</a>
+          </div>
+          <a class="notice-poster-link" href="배너사진2.png" target="_blank" rel="noopener noreferrer">
+            <img src="배너사진2.png" loading="lazy" decoding="async" alt="무릎·어깨 수술 후 재활 프로그램 안내 포스터" class="notice-poster">
+            <span>포스터 크게 보기</span>
+          </a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
 
 <section class="doctor-greeting-section">
   <span class="greeting-badge reveal-text delay-1">DIRECTOR'S PHILOSOPHY</span>
@@ -497,6 +621,7 @@ footer{text-align:center;padding:50px 20px;background:#00153D;color:rgba(255,255
   <div class="info-location-wrapper">
     <div class="info-box">
       <b>진료 안내</b>
+      <noscript><p class="clinic-fallback">최신 진료시간 및 휴진일은 전화로 확인해 주세요.</p></noscript>
       <div class="time-table">
         <div class="time-row"><span>평일 진료시간</span><span>09:00 - 19:00</span></div>
         <div class="time-row"><span>평일 물리치료 시간</span><span>09:00 - 19:30</span></div>
@@ -735,22 +860,6 @@ footer{text-align:center;padding:50px 20px;background:#00153D;color:rgba(255,255
   <p class="footer-copy">© 2026 서울에스디통증재활의학과의원. All Rights Reserved.</p>
 </footer>
 
-<!-- 배너 팝업 -->
-<div id="popup1" class="popup" hidden>
-  <div class="popup-body"><img src="배너.jpg" alt="공지사항 1"></div>
-  <div class="popup-foot">
-    <label><input type="checkbox" id="chk_popup1"> 오늘 하루 보지 않기</label>
-    <button type="button" onclick="closePopup('popup1')">닫기</button>
-  </div>
-</div>
-<div id="popup2" class="popup" hidden>
-  <div class="popup-body"><img src="배너사진2.png" alt="공지사항 2"></div>
-  <div class="popup-foot">
-    <label><input type="checkbox" id="chk_popup2"> 오늘 하루 보지 않기</label>
-    <button type="button" onclick="closePopup('popup2')">닫기</button>
-  </div>
-</div>
-
 <script>
 /* ===== 상수 (필요 시 여기만 수정) ===== */
 const CLINIC_NAME = '서울에스디통증재활의학과의원';
@@ -779,24 +888,6 @@ document.addEventListener('keydown', e => {
     e.preventDefault(); e.target.click();
   }
 });
-
-/* ===== 배너 팝업: 닫기 함수는 이 하나만 사용 ===== */
-function closePopup(id){
-  const chk = document.getElementById('chk_' + id);
-  if(chk && chk.checked){
-    try{ localStorage.setItem('hide_' + id, String(Date.now() + 24*60*60*1000)); }catch(e){}
-  }
-  const el = document.getElementById(id);
-  if(el) el.hidden = true;
-}
-function initPopups(){
-  ['popup1','popup2'].forEach(id => {
-    let until = 0;
-    try{ until = parseInt(localStorage.getItem('hide_' + id), 10) || 0; }catch(e){}
-    const el = document.getElementById(id);
-    if(el && Date.now() > until) el.hidden = false;
-  });
-}
 
 /* ===== 지도 길찾기 ===== */
 function initMaps(){
@@ -864,7 +955,7 @@ function initReveal(){
 
 /* ===== 초기화: 한 번만 ===== */
 window.addEventListener('DOMContentLoaded', () => {
-  initPopups(); initMaps(); loadNaverBlog(); initReveal();
+  initMaps(); if (!(window.parent!==window && new URLSearchParams(location.search).get('sdPreview')==='1')) loadNaverBlog(); initReveal();
 });
 
 /* ===== 비급여 탭 ===== */
@@ -883,5 +974,7 @@ function switchFeeTab(targetId, btn) {
 }
     
 </script>
+<script src="/clinic-core.js" defer></script>
+<script src="/clinic-render.js" defer></script>
 </body>
 </html>
