@@ -45,20 +45,29 @@ function render(data,time){
   if(hk!==lastHourKey||failed){
     table.replaceChildren();
     const now=el("div","clinic-today");
-    now.append(el("strong",st==="진료 중"?"clinic-open":"","오늘 ("+date+") · "+st));
-    if(day){now.append(el("p","",(day.title||day.name||"")+" · "+C.hourText(day)));
-      if(!day.closed&&day.pt)now.append(el("p","","물리치료 "+day.ptStart+" - "+day.ptEnd));
-      if(!day.closed&&day.lunch)now.append(el("p","","휴게시간 "+day.lunchStart+" - "+day.lunchEnd));}
+    const head=el("div","clinic-today-head");
+    const status=el("span","clinic-today-status"+(st==="진료 중"?" clinic-open":""),st==="휴게시간"?"점심시간":st);
+    head.append(el("span","","오늘의 진료"),status);
+    const dateLabel=iso=>{const [y,m,d]=iso.split("-");return Number(m)+"월 "+Number(d)+"일 "+C.days[C.dayIndex(iso)];};
+    const range=(a,b)=>a+" – "+b;
+    const hourLabel=h=>h.closed?"휴진":range(h.start,h.end);
+    now.append(head,el("p","clinic-today-date",dateLabel(date)));
+    if(day){
+      if(day.title)now.append(el("p","clinic-today-detail",day.title));
+      now.append(el("span","clinic-today-time",hourLabel(day)));
+      if(!day.closed&&day.pt)now.append(el("p","clinic-today-detail","물리치료 "+range(day.ptStart,day.ptEnd)));
+      if(!day.closed&&day.lunch)now.append(el("p","clinic-today-detail","점심시간 "+range(day.lunchStart,day.lunchEnd)));
+    }
     table.append(now);
     const sig=h=>h.closed?"closed":JSON.stringify([h.start,h.end,h.pt,h.pt?h.ptStart:"",h.pt?h.ptEnd:"",h.lunch,h.lunch?h.lunchStart:"",h.lunch?h.lunchEnd:""]);
     function row(label,value,cls){let r=el("div","time-row"+(cls?" "+cls:""));r.append(el("span","",label),el("span","",value));table.append(r);}
     for(let i=0;i<data.hours.length;i++){const h=data.hours[i],first=i;while(i+1<data.hours.length&&sig(h)===sig(data.hours[i+1]))i++;
-      const label=i===first?C.days[i]:first===0&&i===4?"평일 (월~금)":C.days[first][0]+"~"+C.days[i][0]+"요일";
-      row(label,C.hourText(h),h.closed?"off":"");
-      if(!h.closed&&h.pt)row("물리치료",h.ptStart+" - "+h.ptEnd,"clinic-hours-sub");
-      if(!h.closed&&h.lunch)row("휴게시간",h.lunchStart+" - "+h.lunchEnd,"clinic-hours-sub");
+      const label=i===first?C.days[i]:first===0&&i===4?"평일":C.days[first][0]+"~"+C.days[i][0]+"요일";
+      row(label,hourLabel(h),"clinic-group"+(h.closed?" off":""));
+      if(!h.closed&&h.pt)row("물리치료",range(h.ptStart,h.ptEnd),"clinic-hours-sub");
+      if(!h.closed&&h.lunch)row("점심시간",range(h.lunchStart,h.lunchEnd),"clinic-hours-sub");
     }
-    if(upcoming.length){table.append(el("h4","clinic-special-title","특별 진료 일정"));for(const e of upcoming){const p=el("p","clinic-special",e.date+" · "+e.title+" · "+C.hourText(e));table.append(p);if(!e.closed&&e.lunch)table.append(el("p","clinic-special","휴게시간 "+e.lunchStart+" - "+e.lunchEnd));if(!e.closed&&e.pt)table.append(el("p","clinic-special","물리치료 "+e.ptStart+" - "+e.ptEnd));}}
+    if(upcoming.length){table.append(el("h4","clinic-special-title","특별 진료 일정"));for(const e of upcoming){table.append(el("p","clinic-special",dateLabel(e.date)+" · "+e.title+" · "+hourLabel(e)));if(!e.closed&&e.lunch)table.append(el("p","clinic-special","점심시간 "+range(e.lunchStart,e.lunchEnd)));if(!e.closed&&e.pt)table.append(el("p","clinic-special","물리치료 "+range(e.ptStart,e.ptEnd)));}}
     lastHourKey=hk;
   }
   failed=false;return {count:visible.length,status:st};
