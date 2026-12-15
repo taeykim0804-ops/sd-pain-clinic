@@ -350,6 +350,27 @@ footer{text-align:center;padding:50px 20px;background:#00153D;color:rgba(255,255
   }
 }
 
+/* MOBILE-001: mobile navigation and responsive fee table */
+.logo-home-icon{display:none}
+.noncovered-wrap{padding-top:22px}
+.noncovered-desc{margin:0 0 30px}
+@media(max-width:767px){
+  nav{gap:8px;padding:0 12px}
+  .logo{flex:0 0 44px;width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+  .logo-text{display:none}
+  .logo-home-icon{display:block;width:24px;height:24px}
+  .nav-links{flex:1;min-width:0;justify-content:space-between;gap:3px}
+  .nav-links a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:14px;padding:4px 2px}
+  .noncovered-wrap{padding-top:24px}
+  .noncovered-desc{margin:0 0 22px;line-height:1.8;font-size:14px}
+  .fee-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:20px}
+  .fee-tab-btn{width:100%;min-height:44px;padding:10px 6px;font-size:13px}
+  .fee-table{min-width:0;table-layout:fixed}
+  .fee-table thead th,.fee-table tbody td{padding:12px 10px;font-size:14px}
+  .fee-table th:first-child,.fee-table td:first-child{overflow-wrap:anywhere}
+  .fee-table th:last-child,.fee-table td:last-child{width:40%;text-align:right;white-space:nowrap}
+  .fee-table tbody td:last-child{font-size:15px;font-variant-numeric:tabular-nums}
+}
 </style>  
 
 <style>
@@ -397,7 +418,7 @@ button.notice-poster-link{border:0;background:none;cursor:pointer;font-family:in
 <body>
 
 <nav>
-  <a href="#" class="logo">서울에스디통증재활의학과의원</a>
+  <a href="#" class="logo" aria-label="홈 – 서울에스디통증재활의학과의원"><span class="logo-text">서울에스디통증재활의학과의원</span><svg class="logo-home-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9 21v-7h6v7"/></svg></a>
   <ul class="nav-links">
     <li><a href="#about">의료진</a></li>
     <li><a href="#treat">치료</a></li>
