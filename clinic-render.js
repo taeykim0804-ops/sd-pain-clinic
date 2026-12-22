@@ -67,6 +67,7 @@ function render(data,time){
       if(!h.closed&&h.pt)row("물리치료",range(h.ptStart,h.ptEnd),"clinic-hours-sub");
       if(!h.closed&&h.lunch)row("점심시간",range(h.lunchStart,h.lunchEnd),"clinic-hours-sub");
     }
+    row("공휴일","휴진","clinic-group off");
     if(upcoming.length){table.append(el("h4","clinic-special-title","특별 진료 일정"));for(const e of upcoming){table.append(el("p","clinic-special",dateLabel(e.date)+" · "+e.title+" · "+hourLabel(e)));if(!e.closed&&e.lunch)table.append(el("p","clinic-special","점심시간 "+range(e.lunchStart,e.lunchEnd)));if(!e.closed&&e.pt)table.append(el("p","clinic-special","물리치료 "+range(e.ptStart,e.ptEnd)));}}
     lastHourKey=hk;
   }
