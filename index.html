@@ -405,15 +405,7 @@ button.notice-poster-link{border:0;background:none;cursor:pointer;font-family:in
 .clinic-fallback{padding:10px 12px;background:#fff8e6;color:#805d16;border-radius:7px;margin-bottom:10px;font-size:14px}
 </style>
 <!-- Vercel Web Analytics: public homepage only -->
-<script>
-  if (window.self === window.top && location.hostname === 'www.sdrehabpain.com') {
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    const analyticsScript = document.createElement('script');
-    analyticsScript.src = '/_vercel/insights/script.js';
-    analyticsScript.defer = true;
-    document.head.appendChild(analyticsScript);
-  }
-</script>
+<script src="/site-analytics.js" defer></script>
 <!-- SD V3.5 RC1: symptom navigation only -->
 <style>
 #sd-v3-conditions{--sd-navy:#00205B;--sd-gold:#C69214;--sd-muted:#576173;--sd-goldtext:#805d00;max-width:1080px;margin:0 auto;padding:48px 28px;background:#fff;border:0;box-sizing:border-box;word-break:keep-all;line-height:1.65;font-family:inherit}#sd-v3-conditions *{box-sizing:border-box}#sd-v3-conditions .sd-heading{text-align:center;margin-bottom:24px}#sd-v3-conditions .sd-heading .sd-label{font-size:12px;font-weight:750;letter-spacing:.13em;color:#576173;margin:0 0 6px}#sd-v3-conditions h2{font-size:29px;margin:0;color:var(--sd-navy);font-weight:700;line-height:1.4}#sd-v3-conditions .sd-heading p{margin:9px 0;color:var(--sd-muted);font-size:16px}#sd-v3-conditions .sd-bar{height:2px;width:32px;background:var(--sd-gold);margin:14px auto}#sd-v3-conditions .sd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#sd-v3-conditions .sd-cond{appearance:none;display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;min-height:190px;border:1px solid #e0e0e0;background:#fff;border-radius:12px;padding:19px;font:inherit;color:var(--sd-navy);cursor:pointer;min-width:0}#sd-v3-conditions .sd-cond:hover,#sd-v3-conditions .sd-cond:focus-visible{border-color:var(--sd-navy);background:#f8fafc}#sd-v3-conditions .sd-cond:focus-visible{outline:2px solid #805d00;outline-offset:3px}#sd-v3-conditions .sd-cond svg{width:48px;height:48px;stroke:var(--sd-navy);stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}#sd-v3-conditions .sd-cond strong{font-size:19px;color:var(--sd-navy);font-weight:700}#sd-v3-conditions .sd-cond span{font-size:14px;color:var(--sd-muted);font-weight:400}#sd-v3-conditions .sd-cond .sd-arrow{color:var(--sd-goldtext);align-self:flex-end;margin-top:auto;font-weight:700}#sd-v3-conditions .sd-subtle{text-align:center;color:var(--sd-muted);font-size:13px;margin:16px 0 0}@media(max-width:767px){#sd-v3-conditions{padding:36px 16px}#sd-v3-conditions h2{font-size:24px}#sd-v3-conditions .sd-heading p{font-size:15px}#sd-v3-conditions .sd-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#sd-v3-conditions .sd-cond{min-height:165px;padding:13px;gap:5px}#sd-v3-conditions .sd-cond strong{font-size:17px}#sd-v3-conditions .sd-cond svg{width:42px;height:42px}}@media(max-width:350px){#sd-v3-conditions .sd-cond{padding:11px}#sd-v3-conditions .sd-cond strong{font-size:16px}}
@@ -613,7 +605,7 @@ button.notice-poster-link{border:0;background:none;cursor:pointer;font-family:in
           <li>대한비만학회 정회원</li>
         </ul>
       </div>
-      <button class="btn-more-history" id="btnMoreHistory" type="button" onclick="toggleHistory()">약력 더보기 ▼</button>
+      <button class="btn-more-history" id="btnMoreHistory" type="button" data-clinic-action="toggleHistory">약력 더보기 ▼</button>
     </div>
   </div>
 <a class="d-intro d-intro-b" id="sd-intro-play" href="https://www.youtube.com/watch?v=mGDBkekdsoI" target="_blank" rel="noopener noreferrer" aria-controls="sd-intro-player"><span class="d-thumb d-wide"><img src="https://i.ytimg.com/vi/mGDBkekdsoI/hq720.jpg?sqp=-oaymwErCNAFEJQDSFryq4qpAx0IARUAAIhCGAHYAQHiAQoIGBACGAY4AUABuALzGA==&amp;rs=AOn4CLB8IgrCy8rjQSgSW0c2jbQWPu68bQ" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="d-play" aria-hidden="true"></span></span><span class="d-intro-copy"><small>김동규 대표원장</small><strong>병원 소개 영상</strong><span>진료 철학과 병원 시설 · 5분 43초</span></span><span class="d-intro-cta">영상 보기</span></a><div id="sd-intro-player" class="d-intro-player" hidden><div class="d-player-frame"></div><div class="d-player-bottom"><button type="button" id="d-close-player">영상 닫기</button><a class="" href="https://www.youtube.com/watch?v=mGDBkekdsoI" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a></div></div>
@@ -628,44 +620,44 @@ button.notice-poster-link{border:0;background:none;cursor:pointer;font-family:in
   <div class="treat-accordion">
 
     <div class="cat-item">
-      <div class="cat-header" tabindex="0" role="button" onclick="toggleMainAccordion(this)"><h3>통증치료/비급여 약물치료 가능</h3><span class="icon">+</span></div>
+      <div class="cat-header" tabindex="0" role="button" data-clinic-action="toggleMainAccordion"><h3>통증치료/비급여 약물치료 가능</h3><span class="icon">+</span></div>
       <div class="cat-content"><div class="sub-accordion">
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">C-arm 주사</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">C-arm 주사</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="씨암.png" alt="C-arm 주사" class="detail-img"><p class="detail-text">고성능 영상 장비(C-arm)를 사용하여 척추 신경절까지 미세하게 관찰하며 시술을 진행합니다. 심부 통증을 원인부터 해결합니다.</p><div class="sd-sns-context"><span class="d-play" aria-hidden="true"></span><span class="d-context-text"><small>관련 진료 영상</small><a href="https://www.youtube.com/shorts/6KFDQNTLxkU" target="_blank" rel="noopener noreferrer" >신경차단술 전 통증 원인 평가</a></span></div></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">초음파 가이드 하 주사치료</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">초음파 가이드 하 주사치료</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="초음파.png" alt="초음파 주사" class="detail-img"><p class="detail-text">실시간 초음파 영상을 통해 신경과 인대를 직접 확인하며 병변 부위에 약물을 정확히 주입합니다.</p><div class="sd-sns-context"><span class="d-play" aria-hidden="true"></span><span class="d-context-text"><small>관련 진료 영상</small><a href="https://www.youtube.com/shorts/V9U66wi7pLQ" target="_blank" rel="noopener noreferrer" >통증 주사치료를 고려할 때</a></span></div></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">근전도 검사 (EMG)</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">근전도 검사 (EMG)</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="근전도.png" alt="근전도 검사" class="detail-img"><p class="detail-text">신경과 근육의 미세한 전기적 신호를 분석하여 저림, 마비, 통증의 정확한 원인과 신경 손상 여부를 정밀하게 파악하는 진단 검사입니다.</p></div>
         </div>
       </div></div>
     </div>
 
     <div class="cat-item">
-      <div class="cat-header" tabindex="0" role="button" onclick="toggleMainAccordion(this)"><h3>수액치료</h3><span class="icon">+</span></div>
+      <div class="cat-header" tabindex="0" role="button" data-clinic-action="toggleMainAccordion"><h3>수액치료</h3><span class="icon">+</span></div>
       <div class="cat-content"><div class="sub-accordion">
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">수액 프로그램 안내</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">수액 프로그램 안내</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="https://images.unsplash.com/photo-1582719471384-894fbb16e024?q=80&w=500" alt="수액치료" class="detail-img"><p class="detail-text"><b>개인별 건강상태를 고려한 수액 프로그램</b><br>피로가 지속되거나 질환으로 식사와 수분 섭취가 어려울 때, 또는 근육과 신경의 불편감으로 일상생활에 지장이 있을 때에는 먼저 원인을 살펴보는 것이 중요합니다. 서울에스디통증재활의학과의원에서는 재활의학과 전문의가 환자분의 증상, 건강상태, 기저질환 및 복용약을 확인하고 수액 및 주사치료의 필요성을 판단합니다. 필요한 경우에 한하여 적절한 수분·전해질·영양성분 보충 또는 증상에 맞는 치료를 상담합니다.</p></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">피로 및 영양관리</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">피로 및 영양관리</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><ul class="detail-list"><li><b>피로수액</b><br>과로, 수면 부족, 불규칙한 식사 등으로 피로감을 느끼는 경우 원인을 살피고, 필요한 수분과 영양성분의 보충 여부를 상담합니다.</li><li><b>피로수액 플러스</b><br>식사와 영양 섭취가 충분하지 않거나 피로가 지속되는 분을 대상으로 건강상태를 평가하고, 추가적인 보충의 필요성을 검토합니다.</li><li><b>감기몸살·장염 수액</b><br>발열, 구토, 설사 등으로 수분 섭취가 어려운 경우 탈수 정도를 평가하고, 필요한 수분과 전해질 보충 및 증상에 따른 치료를 시행합니다.</li><li><b>숙취 관련 수액</b><br>음주 후 구역감, 두통 등으로 음식이나 수분 섭취가 어려운 경우 건강상태를 살펴 수분 보충 및 증상 완화 치료의 필요성을 판단합니다.</li></ul></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">근육 및 신경 건강관리</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">근육 및 신경 건강관리</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><ul class="detail-list"><li><b>근육 피로·회복기 수액</b><br>운동이나 반복적인 신체 활동 후 근육의 피로감이 지속되거나 회복기에 영양 섭취가 부족한 경우, 근골격계 상태와 영양상태를 함께 평가하여 필요한 보충 여부를 상담합니다.</li><li><b>뇌 건강 관련 진료 상담</b><br>기억력 저하, 집중력 저하 또는 반복되는 어지럼 등으로 불편한 분의 증상과 원인을 살피고 필요한 진료를 안내합니다. 갑작스러운 마비, 발음 이상 또는 심한 두통은 즉시 119를 통해 응급진료를 받으셔야 합니다.</li><li><b>신경통증 관련 수액</b><br>손발 저림, 화끈거림, 찌릿한 통증 등 신경 관련 증상의 원인을 평가하고, 필요한 경우 신경통 치료와 영양상태에 따른 보충 치료를 검토합니다. 원인에 대한 진단과 치료가 우선입니다.</li></ul></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">웰에이징 및 건강관리</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">웰에이징 및 건강관리</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><ul class="detail-list"><li><b>피부 건강 관련 상담</b><br>피부 건강과 관련하여 영양상태 및 전반적인 건강상태를 평가하고 필요한 관리 방법을 상담합니다. 미백 효과나 항노화 효과를 보장하는 치료로 안내하지 않습니다.</li><li><b>간 건강 관련 진료 상담</b><br>간 수치 이상이나 간 건강에 대한 걱정이 있는 경우 병력과 검사 결과를 살펴 적절한 진료를 안내합니다. 약제의 허가 범위 및 사용 필요성을 확인하여 치료 여부를 결정합니다.</li><li><b>알레르기·면역 관련 진료 상담</b><br>반복되는 알레르기 증상이나 건강상태에 관한 걱정이 있는 경우 원인 질환, 복용약 및 기저질환을 평가해 적절한 치료 또는 추가 진료가 필요한지 상담합니다.</li><li><b>체중관리 중 영양상태 상담</b><br>체중관리를 하는 중 식사와 영양 섭취에 어려움이 있는 경우 영양상태와 건강상태를 살펴 필요한 보충 여부를 상담합니다. 체중 감량 자체를 목적으로 수액치료를 권하지 않습니다.</li></ul></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">수액치료 전 안내</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">수액치료 전 안내</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><p class="detail-text">치료의 필요성, 성분, 소요시간 및 비용은 환자별 진료 결과에 따라 안내합니다. 수액 및 주사치료에는 주사부위 통증, 멍, 혈관염, 감염, 드물게 심각한 알레르기 반응 또는 수분 과다 등의 부작용이 발생할 수 있습니다. 기저질환, 알레르기, 복용약, 임신 여부 등을 진료 전 알려주시기 바랍니다.</p></div>
         </div>
       </div></div>
@@ -673,56 +665,56 @@ button.notice-poster-link{border:0;background:none;cursor:pointer;font-family:in
 
 
     <div class="cat-item">
-      <div class="cat-header" tabindex="0" role="button" onclick="toggleMainAccordion(this)"><h3>웰에이징</h3><span class="icon">+</span></div>
+      <div class="cat-header" tabindex="0" role="button" data-clinic-action="toggleMainAccordion"><h3>웰에이징</h3><span class="icon">+</span></div>
       <div class="cat-content"><div class="sub-accordion">
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">BrainBody</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">BrainBody</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="브레인바디.png" alt="BrainBody" class="detail-img"><p class="detail-text"><b>뇌파·맥파 측정</b><br>인지·신체 상태와 관련된 다양한 지표를 확인합니다.</p></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">KOROT</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">KOROT</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="korot.jpg" alt="KOROT" class="detail-img"><p class="detail-text"><b>스마트 혈압계</b><br>혈압과 혈관 건강 관련 지표를 확인합니다.</p></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">SD BIOSENSOR F200</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">SD BIOSENSOR F200</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="f200.jpg" alt="SD BIOSENSOR F200" class="detail-img"><p class="detail-text"><b>혈액검사 장비</b><br>CRP와 당화혈색소로 염증·혈당 지표를 살펴봅니다.</p></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">SA-6000</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">SA-6000</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="sa6000.jpg" alt="SA-6000" class="detail-img"><p class="detail-text"><b>스트레스 분석기</b><br>자율신경 균형·스트레스와 말초순환 관련 지표를 분석합니다.</p></div>
         </div>
       </div></div>
     </div>
 
     <div class="cat-item">
-      <div class="cat-header" tabindex="0" role="button" onclick="toggleMainAccordion(this)"><h3>재활치료</h3><span class="icon">+</span></div>
+      <div class="cat-header" tabindex="0" role="button" data-clinic-action="toggleMainAccordion"><h3>재활치료</h3><span class="icon">+</span></div>
       <div class="cat-content"><div class="sub-accordion">
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">도수치료</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">도수치료</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="도수치료.png" alt="도수치료" class="detail-img"><p class="detail-text">전문 치료사가 손을 이용해 변형된 척추나 관절의 위치를 바로잡고 뭉친 근육을 풀어서 통증 완화와 신체 균형 회복을 돕는 치료법입니다.</p><div class="sd-sns-context"><span class="d-play" aria-hidden="true"></span><span class="d-context-text"><small>관련 진료 영상</small><a href="https://www.youtube.com/shorts/Jar7O33D5vg" target="_blank" rel="noopener noreferrer" >도수치료를 고려할 때</a></span></div><div class="sd-sns-context"><span class="d-play" aria-hidden="true"></span><span class="d-context-text"><small>관련 진료 영상</small><a href="https://www.youtube.com/shorts/7PHEORfEPjQ" target="_blank" rel="noopener noreferrer" >도수치료 후 반복되는 통증</a></span></div></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">체외충격파</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">체외충격파</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="충격파.jpg" alt="체외충격파" class="detail-img"><p class="detail-text">통증 부위에 고에너지 충격파를 가해 만성 염증을 제거하고, 혈관 재형성과 세포 재생을 촉진하여 통증을 원인부터 치료합니다.</p></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">견인치료</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">견인치료</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="견인치료.jpg" alt="견인치료" class="detail-img"><p class="detail-text">척추 마디 사이를 적절한 힘으로 이완시켜 디스크에 가해지는 압력을 낮추고, 눌려있던 신경 부위의 통증을 완화하는 치료법입니다.</p></div>
         </div>
         <div class="sub-item">
-          <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">일반 물리치료</span><span class="sub-icon">▼</span></div>
+          <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">일반 물리치료</span><span class="sub-icon">▼</span></div>
           <div class="sub-content"><img loading="lazy" src="물리치료2.png" alt="일반 물리치료" class="detail-img"><p class="detail-text">핫팩, 전기치료, 초음파 심부 열치료 및 레이저 치료 등을 환자의 상태에 맞게 병행하여 염증 완화와 조직 재생을 돕습니다. 특히 올해 새롭게 도입된 최신형 물리치료 장비들을 운용하여 한층 더 쾌적하고 효과적인 진료 환경을 제공하고 있습니다.</p></div>
         </div>
       </div></div>
     </div>
 
    <div class="cat-item">
-  <div class="cat-header" tabindex="0" role="button" onclick="toggleMainAccordion(this)"><h3>수술 후 재활치료</h3><span class="icon">+</span></div>
+  <div class="cat-header" tabindex="0" role="button" data-clinic-action="toggleMainAccordion"><h3>수술 후 재활치료</h3><span class="icon">+</span></div>
   <div class="cat-content">
     <p class="sub-intro">수술 후 회복 기간을 어떻게 보내느냐가 관절 건강을 좌우합니다. 본원의 단계별 맞춤 재활 프로그램과 크라이오 냉각 케어로 통증은 줄이고 일상 복귀는 앞당겨 보세요.</p>
     <div class="sub-accordion">
       <div class="sub-item">
-        <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">무릎 관절 재활 (인공관절 · 관절경 · 인대 수술 등)</span><span class="sub-icon">▼</span></div>
+        <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">무릎 관절 재활 (인공관절 · 관절경 · 인대 수술 등)</span><span class="sub-icon">▼</span></div>
         <div class="sub-content">
           <img loading="lazy" src="무릎.png" alt="무릎 관절 재활" class="detail-img">
           <p class="detail-text">정상적인 걸음걸이의 회복과 안정적인 가동 범위 확보, 허벅지 중심의 하체 근력 재건을 목표로 합니다.</p>
@@ -734,7 +726,7 @@ button.notice-poster-link{border:0;background:none;cursor:pointer;font-family:in
         </div>
       </div>
       <div class="sub-item">
-        <div class="sub-header" tabindex="0" role="button" onclick="toggleSubAccordion(this)"><span class="sub-header-text">어깨 관절 재활 (회전근개 · 와순 파열 · 오십견 등)</span><span class="sub-icon">▼</span></div>
+        <div class="sub-header" tabindex="0" role="button" data-clinic-action="toggleSubAccordion"><span class="sub-header-text">어깨 관절 재활 (회전근개 · 와순 파열 · 오십견 등)</span><span class="sub-icon">▼</span></div>
         <div class="sub-content">
           <img loading="lazy" src="어깨.png" alt="어깨 관절 재활" class="detail-img">
           <p class="detail-text">수술 부위의 안전한 보호를 최우선으로 하며, 점진적으로 가동 범위를 넓히고 회전근개의 안정성을 회복합니다.</p>
@@ -808,10 +800,10 @@ button.notice-poster-link{border:0;background:none;cursor:pointer;font-family:in
     </p>
 
     <div class="fee-tabs">
-      <button class="fee-tab-btn active" type="button" onclick="switchFeeTab('fee-treatment', this)">비급여 치료</button>
-      <button class="fee-tab-btn" type="button" onclick="switchFeeTab('fee-injection', this)">비급여 주사</button>
-      <button class="fee-tab-btn" type="button" onclick="switchFeeTab('fee-iv', this)">수액 및 주사제</button>
-      <button class="fee-tab-btn" type="button" onclick="switchFeeTab('fee-doc', this)">제증명료</button>
+      <button class="fee-tab-btn active" type="button" data-clinic-action="switchFeeTab" data-fee="fee-treatment">비급여 치료</button>
+      <button class="fee-tab-btn" type="button" data-clinic-action="switchFeeTab" data-fee="fee-injection">비급여 주사</button>
+      <button class="fee-tab-btn" type="button" data-clinic-action="switchFeeTab" data-fee="fee-iv">수액 및 주사제</button>
+      <button class="fee-tab-btn" type="button" data-clinic-action="switchFeeTab" data-fee="fee-doc">제증명료</button>
     </div>
 
     <!-- 비급여 치료 -->
@@ -1010,126 +1002,11 @@ button.notice-poster-link{border:0;background:none;cursor:pointer;font-family:in
   <p class="footer-copy">© 2026 서울에스디통증재활의학과의원. All Rights Reserved.</p>
 </footer>
 
-<script>
-/* ===== 상수 (필요 시 여기만 수정) ===== */
-const CLINIC_NAME = '서울에스디통증재활의학과의원';
-const CLINIC_ADDR = '서울특별시 송파구 가락동 123-7';
-
-/* ===== 약력 더보기 ===== */
-function toggleHistory(){
-  const c = document.getElementById('docHistory'), b = document.getElementById('btnMoreHistory');
-  const collapsed = c.classList.toggle('collapsed');
-  b.textContent = collapsed ? '약력 더보기 ▼' : '약력 접기 ▲';
-}
-
-/* ===== 아코디언 (Enter/Space 키보드 지원 포함) ===== */
-function toggleMainAccordion(h){
-  const item = h.parentElement, was = item.classList.contains('active');
-  document.querySelectorAll('.cat-item').forEach(el => el.classList.remove('active'));
-  if(!was) item.classList.add('active');
-}
-function toggleSubAccordion(h){
-  const item = h.parentElement, was = item.classList.contains('active');
-  item.parentElement.querySelectorAll('.sub-item').forEach(el => el.classList.remove('active'));
-  if(!was) item.classList.add('active');
-}
-document.addEventListener('keydown', e => {
-  if((e.key === 'Enter' || e.key === ' ') && e.target.matches('.cat-header,.sub-header')){
-    e.preventDefault(); e.target.click();
-  }
-});
-
-/* ===== 지도 길찾기 ===== */
-function initMaps(){
-  const kakao = document.getElementById('kakaoLink');
-  kakao.href = 'https://map.kakao.com/link/search/' + encodeURIComponent(CLINIC_ADDR);
-
-  const tmap = document.getElementById('tmapLink');
-  tmap.href = 'tmap://search?name=' + encodeURIComponent(CLINIC_NAME);
-  tmap.addEventListener('click', e => {
-    const ua = navigator.userAgent;
-    const isIOS = /iPhone|iPad|iPod/i.test(ua), isAndroid = /Android/i.test(ua);
-    if(!isIOS && !isAndroid){            // PC: 앱 실행 불가 → 안내
-      e.preventDefault();
-      alert('T맵은 스마트폰에서 이용해 주세요. PC에서는 네이버지도/카카오맵을 이용하실 수 있습니다.');
-      return;
-    }
-    // 앱이 없으면 1.5초 뒤에도 페이지가 그대로 → 스토어로 이동
-    const t = setTimeout(() => {
-      if(!document.hidden){
-        location.href = isIOS ? 'https://apps.apple.com/kr/app/id431589174'
-                              : 'https://play.google.com/store/apps/details?id=com.skt.tmap.ku';
-      }
-    }, 1500);
-    document.addEventListener('visibilitychange', () => clearTimeout(t), {once:true});
-  });
-}
-
-/* ===== 네이버 블로그 (공식 RSS → 자체 서버 /api/naver-blog → JSON) ===== */
-async function loadNaverBlog(){
-  const box = document.getElementById('naver-blog-list');
-  if(!box) return;
-  try{
-    const r = await fetch('/api/naver-blog');
-    if(!r.ok) throw new Error(r.status);
-    const data = await r.json();
-    const items = (data.items || []).slice(0, 3);
-    if(!items.length){ box.innerHTML = '<p class="blog-empty">최신 소식을 준비 중입니다.</p>'; return; }
-    box.textContent = '';
-    items.forEach(it => {
-      const link = String(it.link || '').replace(/^http:\/\//, 'https://');
-      if(!/^https:\/\//.test(link)) return;
-      const a = document.createElement('a');
-      a.className = 'blog-post'; a.href = link; a.target = '_blank'; a.rel = 'noopener';
-      const cat = document.createElement('span'); cat.className = 'category'; cat.textContent = 'Latest Column';
-      const h3 = document.createElement('h3'); h3.textContent = it.title;
-      const p = document.createElement('p'); p.textContent = it.description;
-      a.append(cat, h3, p);
-      box.appendChild(a);
-    });
-    if(!box.children.length) throw new Error('no valid links');
-  }catch(e){
-    console.error('블로그 불러오기 실패:', e);
-    box.innerHTML = '<p class="blog-empty">최신 소식을 가져올 수 없습니다. 아래 링크에서 확인해 주세요.</p>';
-  }
-}
-/* ===== 스크롤 등장 ===== */
-function initReveal(){
-  const els = document.querySelectorAll('.reveal-text');
-  if(!('IntersectionObserver' in window)){ els.forEach(el => el.classList.add('is-visible')); return; }
-  const io = new IntersectionObserver((entries, o) => {
-    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('is-visible'); o.unobserve(en.target); } });
-  }, {threshold: .1});
-  els.forEach(el => io.observe(el));
-}
-
-/* ===== 초기화: 한 번만 ===== */
-window.addEventListener('DOMContentLoaded', () => {
-  initMaps(); if (!(window.parent!==window && new URLSearchParams(location.search).get('sdPreview')==='1')) loadNaverBlog(); initReveal();
-});
-
-/* ===== 비급여 탭 ===== */
-function switchFeeTab(targetId, btn) {
-  document.querySelectorAll('.fee-panel').forEach(panel => {
-    panel.classList.remove('active');
-  });
-
-  document.querySelectorAll('.fee-tab-btn').forEach(button => {
-    button.classList.remove('active');
-  });
-
-  const target = document.getElementById(targetId);
-  if (target) target.classList.add('active');
-  if (btn) btn.classList.add('active');
-}
-    
-</script>
+<script src="/site-main.js" defer></script>
 <script src="/clinic-core.js" defer></script>
 <script src="/clinic-render.js" defer></script>
-<script>
-(()=>{const root=document.getElementById('sd-v3-conditions'),panel=root.querySelector('#sd-v3-detail'),title=root.querySelector('#sd-v3-detail-title');let active=null,returnFocus=null,returnButton=null,highlight=null;function close(restore){panel.hidden=true;root.querySelectorAll('.sd-cond').forEach(x=>x.setAttribute('aria-expanded','false'));if(restore&&active)active.focus();active=null;}function select(b){if(active===b&&!panel.hidden){close(true);return;}root.querySelectorAll('.sd-cond').forEach(x=>x.setAttribute('aria-expanded',String(x===b)));active=b;title.textContent=b.querySelector('strong').textContent;panel.querySelectorAll('.sd34-group').forEach(g=>g.hidden=g.dataset.detailGroup!==b.dataset.sdGroup);panel.hidden=false;panel.focus({preventScroll:true});panel.scrollIntoView({block:'start',behavior:'instant'});}function go(b){const cats=[...document.querySelectorAll('#treat .cat-item')],c=cats[Number(b.dataset.treatCat)],h=c?.querySelectorAll('.sub-header')[Number(b.dataset.treatSub)];if(!h||h.querySelector('.sub-header-text').textContent.trim()!==b.dataset.targetName){return;}returnFocus=b;cats.forEach(x=>x.classList.toggle('active',x===c));c.querySelectorAll('.sub-item').forEach(x=>x.classList.toggle('active',x===h.parentElement));if(highlight)highlight.classList.remove('sd34-destination');highlight=h;h.classList.add('sd34-destination');if(returnButton)returnButton.remove();returnButton=document.createElement('button');returnButton.id='sd34-return';returnButton.type='button';returnButton.textContent='← 증상·질환 안내로 돌아가기';returnButton.addEventListener('click',()=>{const target=returnFocus;returnButton.remove();returnButton=null;highlight?.classList.remove('sd34-destination');if(target&&root.contains(target)&&!root.hidden&&!panel.hidden){target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'instant'});}else{root.scrollIntoView({block:'start',behavior:'instant'});}});h.parentElement.querySelector('.sub-content').append(returnButton);h.focus({preventScroll:true});function align(){if(h!==highlight)return;h.scrollIntoView({block:'start',behavior:'instant'});const bottom=document.querySelector('nav')?.getBoundingClientRect().bottom||0;const y=h.getBoundingClientRect().top;if(y<bottom+16)window.scrollBy({top:y-bottom-16,behavior:'instant'});}align();setTimeout(align,450);}root.addEventListener('click',e=>{const b=e.target.closest('[data-sd-group]');if(b)select(b);else if(e.target.closest('#sd-v3-close'))close(true);else{const t=e.target.closest('[data-treat-cat]');if(t)go(t);}});root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close(true);});})();
-</script>
-<script>(()=>{const a=document.getElementById('sd-intro-play'),p=document.getElementById('sd-intro-player'),close=document.getElementById('d-close-player');if(!a||!p||!close)return;const frame=p.querySelector('.d-player-frame');function hide(){p.hidden=true;frame.replaceChildren();a.focus();}a.addEventListener('click',e=>{e.preventDefault();if(!p.hidden){hide();return}const f=document.createElement('iframe');f.title='서울에스디통증재활의학과의원 병원 소개 영상';f.src='https://www.youtube-nocookie.com/embed/mGDBkekdsoI';f.allow='encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';frame.replaceChildren(f);p.hidden=false;close.focus();});close.addEventListener('click',hide);})();</script>
-<script>(()=>{const grid=document.getElementById('d-video-grid'),button=document.getElementById('d-video-toggle');if(!grid||!button)return;const extra=Array.from(grid.children).slice(3),label=button.querySelector('span');if(!extra.length)return;const setExpanded=(open)=>{extra.forEach(item=>item.hidden=!open);button.setAttribute('aria-expanded',String(open));label.textContent=open?'영상 접기':'영상 더 보기';};setExpanded(false);button.hidden=false;button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';setExpanded(open);if(!open)button.scrollIntoView({block:'nearest',behavior:'instant'});});})();</script>
+<script src="/site-conditions.js" defer></script>
+<script src="/site-player.js" defer></script>
+<script src="/site-videos.js" defer></script>
 </body>
 </html>

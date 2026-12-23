@@ -97,3 +97,16 @@ test("rate limit and unsafe requests",async()=>{
  assert.equal((await run(admin,"POST",{action:"login",password:"wrong"},{"content-type":"text/plain"})).code,415);
  assert.equal((await run(publicApi,"POST",{})).code,405);
 });
+
+test("security boundaries and session revocation",async()=>{
+ memory.clear();installMock();
+ assert.equal((await run(admin,"POST",{action:"save"},{"sec-fetch-site":"cross-site"})).code,403);
+ assert.equal((await run(admin,"POST",{action:"save"},{"content-type":"application/jsonp"})).code,415);
+ const login=await run(admin,"POST",{action:"login",password:process.env.SD_ADMIN_PASSWORD});
+ const cookie=login.headers["Set-Cookie"].split(";")[0];
+ process.env.SD_ADMIN_PASSWORD="another-synthetic-password";
+ assert.equal((await run(admin,"GET",undefined,{cookie})).body.authenticated,false);
+ process.env.VERCEL_ENV="production";
+ assert.equal(Store.sameOrigin({headers:{host,origin:"https://"+host}}),false);
+ assert.equal(Store.sameOrigin({headers:{host:"www.sdrehabpain.com",origin:"https://www.sdrehabpain.com"}}),true);
+});

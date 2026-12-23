@@ -1,0 +1,7 @@
+tests/
+README_CMS.md
+clinic-store.js.bak
+*.log
+*.sql
+*.zip
+.env*

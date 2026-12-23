@@ -27,12 +27,12 @@ async function readState(){
 async function readPublic(){
   const raw=await redis("GET",key("published"));return raw?JSON.parse(raw):core.clone(core.initial);
 }
-const CAS="local v=redis.call('GET',KEYS[1]) or '0'; if v~=ARGV[1] then return 0 end; redis.call('SET',KEYS[2],ARGV[2]); redis.call('SET',KEYS[1],ARGV[3]); if ARGV[4]=='1' then redis.call('SET',KEYS[3],ARGV[5]) end; return 1";
+const CAS="local v=redis.call('GET',KEYS[1]) or '0'; if v~=ARGV[1] then return 0 end; if ARGV[4]=='1' then local old=redis.call('GET',KEYS[3]); if old then redis.call('SET',KEYS[4],old,'EX',2592000,'NX') end; end; redis.call('SET',KEYS[2],ARGV[2]); redis.call('SET',KEYS[1],ARGV[3]); if ARGV[4]=='1' then redis.call('SET',KEYS[3],ARGV[5]) end; return 1";
 async function writeState(expected,state,publish){
-  return Number(await redis("EVAL",CAS,3,key("version"),key("state"),key("published"),String(expected),JSON.stringify(state),String(state.version),publish?"1":"0",publish?JSON.stringify(state.published):""))===1;
+  return Number(await redis("EVAL",CAS,4,key("version"),key("state"),key("published"),key("backup:"+core.nowKST().slice(0,10)),String(expected),JSON.stringify(state),String(state.version),publish?"1":"0",publish?JSON.stringify(state.published):""))===1;
 }
 const digest=x=>crypto.createHash("sha256").update(x).digest("hex");
-const sessionKey=t=>key("session:"+digest(t));
+const sessionKey=t=>key("session:"+crypto.createHmac("sha256",process.env.SD_ADMIN_PASSWORD).update(t).digest("hex"));
 const cookieName="__Host-sdclinic";
 function readCookie(req){return (String(req.headers.cookie||"").split(";").map(s=>s.trim()).find(s=>s.startsWith(cookieName+"="))||"").slice(cookieName.length+1);}
 function cookie(token,age){return cookieName+"="+token+"; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age="+age;}
@@ -56,6 +56,8 @@ async function login(req,password){
 }
 async function logout(req){const t=readCookie(req);if(/^[a-f0-9]{64}$/.test(t))await redis("DEL",sessionKey(t));}
 function sameOrigin(req){
+  if(req.headers["sec-fetch-site"] && req.headers["sec-fetch-site"]!=="same-origin")return false;
+  if(process.env.VERCEL_ENV==="production"&&!["www.sdrehabpain.com","sdrehabpain.com"].includes(String(req.headers.host).toLowerCase()))return false;
   try{const origin=new URL(req.headers.origin||"");return origin.protocol==="https:"&&origin.host===String(req.headers.host||"").toLowerCase()&&origin.pathname==="/"&&!origin.username&&!origin.password;}catch{return false;}
 }
 module.exports={configured,redisConfig,key,redis,defaultState,readState,readPublic,writeState,authorized,login,logout,cookie,sameOrigin};
