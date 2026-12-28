@@ -122,3 +122,14 @@ document.querySelectorAll('[data-clinic-action]').forEach(button=>{
     }
   });
 });
+
+/* UX-003: open the existing fee disclosure when reached by its shortcut. */
+(function initVisitFees(){
+  const fees = document.getElementById('sd-visit-fees');
+  if(!fees) return;
+  const shortcut = document.querySelector('.sd-visit-links a[href="#sd-visit-fees"]');
+  if(shortcut) shortcut.addEventListener('click', () => { fees.open = true; });
+  const reveal = () => { if(location.hash === '#sd-visit-fees') fees.open = true; };
+  window.addEventListener('hashchange', reveal);
+  reveal();
+})();
